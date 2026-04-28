@@ -1,0 +1,14 @@
+<div class="flex flex-col min-h-screen w-full bg-[linear-gradient(to_bottom,#ECECEC_50%,white_50%)]">
+  <app-header class="m-4"></app-header>
+
+  <div class="flex flex-row m-4 ">    
+    <app-sidebar class="mx-4"></app-sidebar>
+    <div class="flex flex-row flex-1 justify-between">
+      <div class="flex-1">
+        <router-outlet></router-outlet>
+      </div>
+      <app-aside class="mx-4"></app-aside>
+    </div>
+  </div>
+
+</div>

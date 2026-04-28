@@ -1,0 +1,36 @@
+<!-- aside.component.html -->
+<aside class="w-72 bg-white h-full border-gray-100 border-1 rounded-md p-4 text-gray-500">
+  <div class="flex flex-col gap-2">
+    <div class="flex justify-between">
+      <i class="pi pi-folder" style="font-size: 2.5rem"></i>
+      <i class="pi pi-chevron-right text-gray-400 text-xs"></i>
+    </div>
+
+    <h3 class="font-semibold mb-4 text-black">Source</h3>
+    <p class="text-sm ">1.2 MB . Yesterday . 1 Item </p>
+    <hr class="text-gray-200">
+  </div>
+
+
+  <div class="flex flex-row justify-between items-center">
+    <p class="text-sm">Tags</p>
+    <p-button variant="text" severity="info"> Edit</p-button>
+  </div>
+
+  <div class="card flex items-center gap-2 flex-wrap">
+    @for (item of Items; track $index) {
+    <p-chip label="{{item}}" />
+    }
+  </div>
+
+  <div class="flex flex-row justify-between items-center">
+    <p class="text-sm text-gray-500">Sharing</p>
+    <p-button variant="text" severity="info"> Manage</p-button>
+  </div>
+  <div class="flex gap-2 mt-2">
+    <img src="https://i.pravatar.cc/30" class="rounded-full">
+    <img src="https://i.pravatar.cc/31" class="rounded-full">
+  </div>
+  
+  <app-time-line></app-time-line>
+</aside>

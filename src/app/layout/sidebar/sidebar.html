@@ -1,0 +1,53 @@
+<div class="w-64 h-full text-gray-900 justify-between flex flex-col bg-white rounded-md p-4 border-gray-100 border-1">    
+    
+    <div class="flex flex-col">        
+        <nav class="flex flex-col gap-3">
+            @for (item of menuItems; track item.label) {
+
+            @if (item.visible) {
+            <a class="hover:bg-blue-100 p-2 rounded cursor-pointer flex items-center gap-3" [routerLink]="item.route"
+                routerLinkActive="bg-[#E8F3FE] text-blue-600"
+                [routerLinkActiveOptions]="{ exact: true }">
+                <i [class]="item.icon"></i>
+                <span>{{ item.label }}</span>
+            </a>
+            }
+
+            }
+        </nav>
+    </div>
+
+    <div >
+        <nav class="flex flex-col gap-3">
+            @for (item of menuItemsDown; track item.label) {
+
+            @if (item.visible) {
+            <a class="hover:bg-blue-100 p-2 rounded cursor-pointer flex items-center gap-3" [routerLink]="item.route"
+                routerLinkActive="bg-gray-700">
+                <i [class]="item.icon"></i>
+                <span>{{ item.label }}</span>
+            </a>
+            }
+
+            }
+        </nav>
+       <div class="mt-auto border-1 rounded-sm p-4 border-gray-200 ">
+
+        <div class="flex gap-4 min-w-0 gap-2 justify-between">
+            <div class="flex items-center gap-2 justify-between mb-2">
+                <i class="pi pi-database text-xl"></i>
+                <span class="text-sm font-medium ">Storage</span>
+            </div>
+            <i class="pi pi-chevron-right text-gray-400 text-xs"></i>
+        </div>
+
+
+        <p-progressBar [value]="storagePercent" [showValue]="false" />
+
+        <p class="text-xs text-gray-400 mt-1">
+            {{ storageUsed }} GB used from {{ storageTotal }} GB
+        </p>
+    </div> 
+    </div>   
+
+</div>

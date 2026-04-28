@@ -1,0 +1,73 @@
+<div class="bg-white rounded-lg shadow-sm w-60 h-100 overflow-hidden">
+  
+  <!-- Tabs -->
+  <div class="flex border-b border-gray-100">
+    <div class="px-6 py-4 text-blue-600 border-b-2 border-blue-600 font-medium cursor-pointer">Activity</div>
+    <div class="px-6 py-4 text-gray-400 font-medium hover:text-gray-600 cursor-pointer">Comments</div>
+    
+  </div>
+
+  <!-- Timeline -->
+  <div class="p-6">
+    <p-timeline [value]="events" align="left">
+      <ng-template pTemplate="marker" let-event>
+        <span class="flex w-2 h-2 bg-blue-600 rounded-full mt-2"></span>
+      </ng-template>
+
+      <ng-template pTemplate="content" let-event>
+        <div class="mb-8">
+          <span class="text-gray-400 text-sm block mb-3">
+            {{ event.date }}
+          </span>
+          <div class="flex items-start gap-3">
+         
+            <img
+              [src]="event.userAvatar"
+              class="w-8 h-8 rounded-full object-cover"
+            />
+            <div class="flex-1">
+              <p class="text-sm text-gray-700">
+                {{ event.action }}
+                @if (event.target) {
+                  <span class="font-medium">
+                    {{ event.target }}
+                  </span>
+                }
+              </p>
+              @if (event.avatars) {
+                <div class="flex items-center mt-2">
+                  @for (avatar of event.avatars; track $index) {
+                    <img
+                      [src]="avatar"
+                      class="w-6 h-6 rounded-full border-2 border-white -ml-2 first:ml-0"
+                    />
+                  }
+                </div>
+              }
+              @if (event.fileIcon) {
+                <div class="flex items-center gap-2 mt-2 text-gray-500 text-sm">
+                  <i [class]="event.fileIcon"></i>
+                  <span>{{ event.target }}</span>
+                </div>
+              }
+
+        
+              @if (event.tags) {
+                <div class="flex gap-2 mt-2">
+                  @for (tag of event.tags; track $index) {
+                    <span class="text-xs bg-gray-100 px-2 py-1 rounded">
+                      {{ tag }}
+                    </span>
+                  }
+                </div>
+              }
+
+            </div>
+          </div>
+
+        </div>
+      </ng-template>
+
+    </p-timeline>
+  </div>
+</div>

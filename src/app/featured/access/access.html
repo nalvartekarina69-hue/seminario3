@@ -1,0 +1,28 @@
+<div class="bg-white rounded-md text-black p-2">
+  
+  <div class="flex justify-between items-center px-4">
+    <h3 class="text-xl font-bold mb-6">Quick Access</h3>
+    <i class="pi pi-ellipsis-h"></i>
+  </div>
+
+ 
+  <div class="flex gap-4 overflow-x-auto px-4 pb-2">
+
+    @for(item of Item; track $index) {
+      <div class="min-w-[180px] flex-shrink-0">
+        
+        <p-card class="h-full">
+          <ng-template #title> {{item.title}} </ng-template>
+
+          <div class="flex flex-col items-start gap-2">
+            <i class="{{item.icon}} text-xl"></i>
+            <p class="m-0 text-sm text-gray-500">{{item.size}}</p>
+          </div>
+
+        </p-card>
+
+      </div>
+    }
+
+  </div>
+</div>

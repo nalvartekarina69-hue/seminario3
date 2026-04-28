@@ -1,0 +1,30 @@
+<header class="flex flex-row justify-between text-gray-700 rounded-md rounded-gray-100 px-4">
+    <div class="flex flex-row items-center gap-2">
+        <img src="https://store-images.s-microsoft.com/image/apps.13324.14426338286867636.378cbf55-80ea-40d0-b1ba-65057e1336fe.c6c3dfc1-34ed-4c5f-9494-6ea1528ef08f" class="w-10">
+        <h2 class="text-xl font-bold mb-6">Minecloud</h2>
+    </div>
+    <div class="flex flex-row  p-4">
+        <div class="flex gap-6 px-6">
+            @for (tab of tabs; track tab.label) {
+
+            <a class="hover:bg-blue-100 w-fit p-2 rounded cursor-pointer flex items-center gap-3" [routerLink]="tab.route"
+                routerLinkActive="bg-white text-blue-600"
+                [routerLinkActiveOptions]="{ exact: true }">
+
+                <i [class]="tab.icon"></i>
+                <span>{{ tab.label }}</span>
+            </a>
+            }
+        </div>       
+    </div>
+    <div class="flex flex-row justify-between items-center">
+        <input type="text" placeholder="Search..." class="border-none bg-white rounded h-10 px-3 py-2 w-2/3" />        
+        <div class="flex items-center gap-4 mx-4">            
+            <i class="pi pi-bell" style="font-size: 1.5rem"></i>
+            <img src="https://i.pravatar.cc/40" class="rounded-full h-10" alt="U" />
+        </div> 
+    </div>
+
+
+
+</header>

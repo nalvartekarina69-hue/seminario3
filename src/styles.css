@@ -1,0 +1,78 @@
+
+@import 'tailwindcss';
+@import "primeicons/primeicons.css";
+
+.p-progressbar{
+    background: white !important;
+    height: 10px;
+}
+.p-progressbar .p-progressbar-value {
+  height: 100%;
+}
+.p-chip{
+   background: rgb(160, 195, 248) !important;
+   color: rgb(10, 21, 82) !important;
+}
+.p-card{
+   background:none !important;
+   color: rgb(10, 21, 82) !important;
+}
+.p-datatable {
+  background: #f1f2f3 !important; /* fondo general */
+  color: #0a121a !important;      /* texto */
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+  background: #ffffff !important; /* header */
+  color: #05111d !important;
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+  background: #fafafa !important;
+  color: #04101d !important;
+}
+
+.p-datatable .p-datatable-tbody > tr:hover {
+  background: #374151 !important; /* hover */
+}
+.p-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.p-timeline-event {
+  flex-direction: row !important;
+}
+
+.p-timeline-event-opposite {
+  display: none !important; /* elimina el lado izquierdo vacío */
+}
+
+.p-timeline-event-content {
+  margin-left: 0.5rem;
+}
+
+.p-timeline-event-separator {
+  margin-left: 0; /* pega la línea a la izquierda */
+}
+/* ancho / alto */
+::-webkit-scrollbar {
+  height: 6px;   /* horizontal */
+  width: 6px;    /* vertical */
+}
+
+/* fondo */
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* barra */
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1; /* gris claro */
+  border-radius: 9999px;
+}
+
+/* hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
